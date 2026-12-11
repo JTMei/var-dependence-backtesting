@@ -5,9 +5,7 @@ Juntao Mei, Department of Statistics, University of Chicago, 2025. Advisor: Wei 
 
 [Read the compiled PDF](thesis_unsigned.pdf).
 
-Compiled from the author's supplied `master_thesis.zip`. The original approval/title page was omitted in full, so this 22-page edition begins at the abstract. No signatures or administrative exam forms are included.
-
-The LaTeX body from `\pagestyle{plain}` onward is exactly unchanged from the uploaded source. Tables, numbers, prose and conclusions have not been edited. Both figure PNGs, `ref.bib` and `table.tex` are byte-for-byte copies from the ZIP. `graphicx` was explicitly added to the preamble because the source uses `\includegraphics`. `table.tex` is retained as a supplied supporting file; the main document embeds its tables directly.
+The original approval/title page was omitted in full, so this 22-page edition begins at the abstract. No signatures or administrative exam forms are included.
 
 The maintained Python code includes later corrections. **The historical results in this PDF were not regenerated or revalidated using that code.** See [corrections](../docs/CHANGES.md) and [limitations](../docs/REPRODUCIBILITY.md).
 
