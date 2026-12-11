@@ -1,6 +1,6 @@
 # Corrections and relationship to the thesis
 
-Updated December 10, 2026 at the author's request. The Python implementation is maintained separately from the historical thesis results. No thesis experiments were rerun, no historical result JSON was overwritten, and no thesis figure or numerical table was regenerated. Changes were prepared with AI assistance and checked with focused offline tests.
+The Python implementation is maintained separately from the historical thesis results. No thesis experiments were rerun, no historical result JSON was overwritten, and no thesis figure or numerical table was regenerated. Changes were prepared with AI assistance and checked with focused offline tests.
 
 ## Organization
 
