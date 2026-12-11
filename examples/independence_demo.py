@@ -1,4 +1,4 @@
-"""Offline demonstration of unchanged thesis functions; not a thesis replication."""
+"""Offline demonstration of the maintained thesis functions; not a thesis replication."""
 from pathlib import Path
 import sys
 import warnings
@@ -27,7 +27,7 @@ def main():
     print('Synthetic example: T=500, 25 violations per sequence. Values are p-values.')
     print(f'{"Procedure":30} {"Independent":>12} {"Clustered":>12}')
     for name, fn in tests:
-        # safe_log in the archived implementation evaluates log(0) before selection.
+        # Retained for compatibility with older versions of the helper module.
         with warnings.catch_warnings():
             warnings.filterwarnings('ignore', message='divide by zero encountered in log', category=RuntimeWarning)
             a, b = float(fn(independent)), float(fn(clustered))

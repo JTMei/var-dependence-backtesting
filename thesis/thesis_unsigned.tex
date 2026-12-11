@@ -1,0 +1,701 @@
+\documentclass[12pt]{article}
+\topmargin= -0.4in
+\textheight = +8.9in
+\oddsidemargin = 0.05in
+\evensidemargin = 0.05in
+\textwidth = 6.5in
+\usepackage{amssymb}
+\usepackage{bbold}
+\usepackage{amsmath, amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx} 
+  \usepackage[
+    backend=biber,
+    style=ieee,
+  ]{biblatex}
+\addbibresource{ref.bib}
+
+    
+
+\usepackage{graphicx}
+\begin{document}
+\pagestyle{plain}
+\setcounter{page}{1}
+
+\begin{abstract}
+
+\vspace{7mm}\noindent 
+
+Since its introduction by \textcite{morgan1997creditmetrics}, Value-at-Risk (VaR) has become a fundamental tool for validating risk models and managing financial stability, particularly during periods of market stress. Within this framework, VaR independence tests play a crucial role in ensuring that model violations are not clustered over time. However, existing procedures often utilize asymptotic distribution or rely heavily on computationally intensive Monte Carlo simulations. To address these limitations, \textcite{malecka2024new} proposed a new method based on the distribution of the number of runs. This approach offers two key advantages: it provides exact finite-sample control over Type I error, and it admits a closed-form distribution, thereby eliminating the need for simulation. Despite these developments, there remains no clear consensus in the literature regarding the most appropriate test, and systematic comparisons of test performance are still limited. In this study, we conduct a comprehensive evaluation of several VaR independence tests, assessing both their finite-sample accuracy and statistical power using simulated data. We further validate our findings with empirical data from the COVID-19 crisis, a period characterized by rapid increases in market risk and a likely structural shift in the volatility regime.
+
+
+
+\end{abstract}
+
+%\newpage
+\vspace{1.5in}
+\tableofcontents
+
+
+\newpage
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4mm}
+
+%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+%%%%%%%%%%%%%%%%%%%%%%
+
+Value at Risk (VaR) remains a cornerstone of modern risk management and regulatory supervision, particularly under the revised Basel framework. It serves as a quantitative threshold for potential losses and provides regulators and financial institutions with a standardized measure of tail risk. 
+
+Formally, consider a time series of the price of an asset $P_t$. We define the return of this asset as
+
+\begin{align}
+R_t = \log\left(\frac{P_t}{P_{t-1}}\right)
+\end{align}
+
+Let $F_{R_t}$ be the cumulative density function of $R_t$. The $p$ $VaR$ is defined as the $p$-th percentile forecast of $R_t$, i.e. $VaR_{p}(R_t) = \hat{F}^{-1}_{R_t}(p)$. 
+
+Then, the violation process is
+
+\begin{align}
+I_t(p) = \mathbb{1} \left\{R_t < VaR_{p}(R_t)  \right\}
+\end{align}
+
+Under the correct VaR model, the  process is$\{ I_t\}$ is independent or, more generally, i.i.d. to ensure that hits, $I_t(p)=1$, do not tend to occur in clusters.
+
+To ensure that VaR models remain reliable and responsive to changing market conditions, a suite of backtesting procedures are employed to assess whether violations occur randomly over time.
+
+Many existing methods are either prone to size distortions in small samples or rely heavily on computationally intensive Monte Carlo procedures to derive accurate critical values. These limitations are particularly problematic in practical applications, where sample sizes are often limited, and real-time evaluation is required.
+
+To address these concerns, \textcite{malecka2024new} introduced a novel test based on the distribution of the number of runs in a violation sequence. This test offers two distinct advantages: (1) it provides exact control over Type I error even in small samples, and (2) its critical values can be derived in closed form, thereby eliminating the need for simulation-based adjustments. While promising, this approach—like others in the literature—has not been subjected to systematic evaluation across a range of settings.
+
+This paper aims to fill that gap by conducting a comprehensive assessment of several existing VaR independence tests against the newly introduced runs-based approach. We evaluate both the size and power of each test using simulated data under controlled conditions. Additionally, we validate our findings with empirical data from the COVID-19 period—a time of extreme market volatility and potential structural shifts in risk dynamics. Our goal is to provide both theoretical insight and practical guidance on the relative performance of these testing procedures in realistic settings.
+
+The rest of the paper is organized as follows. Section 2 introduces various independence tests of interests. Section 3 presents the results of the accuracy test while Section 4 presents the power test. Section 5 presents the tests of interests on empirical data, five major stock indexes. Section 6 concludes.
+
+\newpage
+
+\section{Procedures for Testing VaR}
+\subsection{Markov Test}
+\subsubsection{Single-step Markov Chain Test}
+The most prevailing procedure to test for the independence is the Markov Chain approach by \textcite{christoffersen1998evaluating}, which utilized the single step transition probability. The independence assumption indicates that the probability that a violation happening at $t+1$ should be independent to the state of $t$. It consider a likelihood ratio
+
+\begin{align}
+LR_{ind}^M \equiv -2 \left( \log \hat{\pi}_1^{T_1}(1-\hat{\pi}_1)^{T-T_1} - \log \hat{\pi}_{01}^{T_{01}}(1-\hat{\pi}_{01})^{T_{00}}\hat{\pi}_{11}^{T_{11}}(1-\hat{\pi}_{11})^{T_{10}} \right)
+\end{align}
+where $\pi_j$ are the probabilities of $I_t=j$, $\pi_{ij}$ are the probabilities of $I_{t-1}=i$ and $I_t=j$, $T_ij$ are the numbers of transition from state $i$ to $j$, $T_j$ are the numbers of $j$, and $T$ is the length of the sequence.
+
+And we estimate $\hat{\pi}_j=T_j/T$ and $\hat{\pi}_{ij} = T_{ij}/(T-1)$.
+
+The null and alternative hypothesis are
+\begin{align*}
+H_0:& \pi_{01} = \pi_{11} \\
+H_A:& \pi_{01} \neq \pi_{11}
+\end{align*}
+
+Asymptotically, the likelihood ratio $LR_{ind}^M$ follows a $\chi_1^2$ distribution. Thus, we can calculate the p-value of the test statistic. 
+
+
+\subsubsection{Generalized Markov Test}
+\textcite{pajhede2017backtesting} generalized this approach to the $s$th order. Intuitively, this method considers whether a violation has happened from $t-s$ to $t-1$. Instead of using transition probabilities, this method consider the excited probability $p_E$, the probability of violation at $t$ given that there exists some violation in the previous $s$ steps, and the steady probability $p_s$, the probability of violation at $t$ given that there is no violation in the previous $s$ steps. Again consider a likelihood ratio
+
+\begin{equation}
+LR^{M, \text{gen}}_{\text{ind}} \equiv -2 \left( 
+\log \hat{\pi}_1^{T_1}(1 - \hat{\pi}_1)^{T - T_1} 
+- \log \hat{p}_S^{T_{01}^{\text{gen}}} (1 - \hat{p}_S)^{T_{00}^{\text{gen}}} 
+\hat{p}_E^{T_{11}^{\text{gen}}} (1 - \hat{p}_E)^{T_{10}^{\text{gen}}}
+\right).
+\end{equation}
+
+$\hat{p}_E$ and $\hat{p}_S$ are estimated as follows
+\[
+\hat{p}_E = \frac{T_{11}^{\text{gen}}}{T_{11}^{\text{gen}} + T_{10}^{\text{gen}}}, \quad
+\hat{p}_S = \frac{T_{01}^{\text{gen}}}{T_{01}^{\text{gen}} + T_{00}^{\text{gen}}},
+\]
+\[
+T_{11}^{\text{gen}} = \sum_{t=1}^{T} I_t(p) J_{t-1}(p), \quad
+T_{01}^{\text{gen}} = \sum_{t=1}^{T} I_t(p)(1 - J_{t-1}(p)),
+\]
+\[
+T_{10}^{\text{gen}} = \sum_{t=1}^{T} (1 - I_t(p)) J_{t-1}(p), \quad
+T_{00}^{\text{gen}} = \sum_{t=1}^{T} (1 - I_t(p))(1 - J_{t-1}(p)),
+\]
+\[
+J_{t-1}(p) = \mathbf{1} \left\{ \sum_{i=1}^{s} I_{t-i}(p) > 0 \right\}.
+\]
+
+Being a likelihood ratio, the test statistic $LR^{M,\text{gen}}_{\text{ind}}$ has the asymptotic $\chi^2_1$ distribution.
+
+The null and alternative hypothesis are now
+\begin{align*}
+H_0:& p_{E} = p_{S} \\
+H_A:& p_{E} \neq p_{S}
+\end{align*}
+
+Note that the order $s$ is arbitrarily chosen. Throughout the paper, we use follow (cite) and use 5, 10, and 15.
+
+\subsection{Duration-based Approach}
+
+An alternative approach is using the duration series. The duration process $\{D_i \}$ is defined as
+
+\begin{equation}
+D_i = t_i -t_{i-1}
+\end{equation}
+
+where $t_i$ is the $i$th time an violation occurs.
+
+\subsubsection{Orthogonal Polynomial Test}
+
+\textcite{candelon2011backtesting} uses a geometric polynomial to identify potential dependence in the series. Let the orthogonal polynomials associated with the geometric
+distribution be
+
+\begin{equation}
+M_{j+1}(d, \pi_1) \equiv \frac{(1 - \pi_1)(2j + 1) + \pi_1(j - d + 1)}{(j + 1)\sqrt{1 - \pi_1}} M_j(d, \pi_1)
+- \frac{j}{j + 1} M_{j-1}(d, \pi_1)
+\end{equation}
+
+where \( \pi_1 \) denotes the violation probability, \( M_{-1}(d, \pi_1) = 0 \),  
+\( M_0(d, \pi_1) = 1 \), \( d \in \mathbb{N} \). The test uses the fact that,  
+under geometrically distributed durations \( \{D_1(p), \ldots, D_N(p)\} \),  
+the expectations of \( M_{j+1}(D_i(p), \pi_1) \) should be zero for \( j \in \mathbb{N}_0 \).
+
+And let
+\( M(D_i(p), \hat{\pi}_1) \) be a \( (h,1) \) vector of polynomials \( M_j(D_i(p), \hat{\pi}_1) \), \( j = 1, \ldots, h \).
+
+Then the test statistic $J^h_{ind}$ is
+
+\begin{equation}
+J^h_{ind} \equiv \left( \frac{1}{\sqrt{N}} \sum_{i=1}^{N} M(D_i(p), \hat{\pi}_1) \right)^T
+\left( \frac{1}{\sqrt{N}} \sum_{i=1}^{N} M(D_i(p), \hat{\pi}_1) \right)
+\end{equation}
+
+The null and the alternative are
+
+\begin{align*}
+H_0:& \text{ The durations are geometrically distributed with violation probability \( p\).} \\
+H_A:& \text{ The durations are not geometrically distributed.}
+\end{align*}
+
+Under the null, the test statistics asymptotically follows \( \chi^2_{(h-1)} \) distribution.
+
+
+\subsubsection{Geometric-VaR Test}
+\textcite{pelletier2016geometric} propose to use a geometric hazard function for the testing.
+
+The hazard function is defined as 
+
+\begin{equation}
+\lambda_i(d) \equiv a d^{b-1} e^{-c \, VaR_{t_{i-1}+d}}
+\end{equation}
+where $0\leq a<1, 0 \leq b \leq 1, c \geq 0$.
+
+For a  duration $d$, the PDF is
+
+\begin{equation}
+f_i(d) = \lambda_i(d)  (1-\lambda_i(d-1))\ldots (1-\lambda_i(1))
+\end{equation}
+
+On the other hand, the survival function is 
+\begin{equation}
+S_i(d) = (1-\lambda_i(d-1))\ldots (1-\lambda_i(1))
+\end{equation}
+
+Hence, the log likelihood can be expressed as
+\begin{align}
+\log L(D(p) \mid \Theta) &= C_1(p) \log S_1(D_1(p)) + (1 - C_1(p)) \log f_1(D_1(p)) \\
+&\quad + \sum_{i=2}^{N-1} \log f_i(D_i(p)) + C_N(p) \log S_N(D_N(p)) \\
+&\quad + (1 - C_N(p)) \log f_N(D_N(p))
+\end{align}
+where $\{C_i\}$ indicates the censoring of $\{D_i\}$ and $\Theta= [a,b,c]$.
+
+The null and alternative hypothesis are
+\begin{align*}
+H_0:& b=1, c=0 \\
+H_A:& 0 \leq 0<a<1, b <1, c>0
+\end{align*}
+
+Under a likelihood ratio framework, we have
+\begin{equation}
+LR_{ind}^{geom} = -2(-\log L(D(p)\mid \hat a, 1, 0) - \log L(D(p) \mid \hat{a}, \hat{b}, \hat{c})
+)
+\end{equation}
+where $\hat{a}, \hat{b}, \hat{c}$ are MLE.
+
+Under the null hypothesis, $LR_{ind}^{geom} \sim \chi^2_2$.
+
+\subsection{Run-based Approach}
+Traditional VaR dependence tests introduced above have practical limitations — they rely on asymptotic distributions, which perform poorly in finite samples and can mislead inference. Monte Carlo (MC) simulation-based adjustments are effective in improving the performance but require additional computation power. Moreover, tests like duration-based ones suffer from low power when violations are rare.
+
+To address these issues, main propose using runs. A run refers to a sequence of consecutive identical values — typically 1s or 0s — before a change occurs. Under the i.i.d. assumption, the number of runs should follow a known distribution. Deviations from this can signal various types of dependence such as cyclical/seasonal effects not being captured and underresponsive models (e.g., poor volatility specification). Generally, there are two methods: discrete and continuous.
+
+\subsubsection{Discrete Run-based Method}
+
+The discrete approach directly uses the runs as a test statistics. Let $K$ be the runs, and
+\begin{equation}
+R^D_{VaR} \equiv K
+\end{equation}
+
+Under independence of VaR violations, the probability of occurring $k$ runs in the sequence of $T$ observations with $T_1$ ones is given by the formula
+
+\begin{equation}
+\mathcal{P}(K = k) = 
+\begin{cases}
+\displaystyle
+\frac{
+\binom{T - T_1 - 1}{(k-1)/2} \binom{T_1 - 1}{(k-1)/2 - 1}
++ \binom{T - T_1 - 1}{(k-1)/2 - 1} \binom{T_1 - 1}{(k-1)/2}
+}{
+\binom{T}{T_1}
+}, & \text{$k$ odd} \\[12pt]
+\displaystyle
+\frac{
+2 \binom{T - T_1 - 1}{k/2 - 1} \binom{T_1 - 1}{k/2 - 1}
+}{
+\binom{T}{T_1}
+}, & \text{$k$ even}
+\end{cases}
+\end{equation}
+
+where $\binom{n}{m}$ is the number of combinations of $m$ elements from $n$ elements.
+
+To test for independence, we can compute p-value from Equation 9.
+
+\subsubsection{Continuous Run-based Method}
+The continuous approach adds a small Gaussian variable to the runs to make the test scores continuous.
+
+\begin{equation}
+R_{VaR} = K + \epsilon
+\end{equation}
+where $\epsilon \sim \mathcal{N}(0,0.01)$.
+
+The cumulative distribution functions of $R_{VaR}$, $F_{R_{VaR}}$, is the convoluation of the CDF of $F_K$ and $F_\epsilon$:
+
+\begin{align}
+F_{K + \varepsilon}(x) 
+&= F_K * F_{\varepsilon}(x) \notag\\
+&= \int_{\mathbb{R}} F_{\varepsilon}(x - k) \cdot p_k(dk) \notag \\
+& = \sum_{k \in \mathcal{K},\, \text{k odd}} \Phi_{(0, 0.001)}(x - k) \cdot
+\frac{
+\binom{T - T_1 - 1}{(k-1)/2} \binom{T_1 - 1}{(k-1)/2 - 1}
++ \binom{T - T_1 - 1}{(k-1)/2 - 1} \binom{T_1 - 1}{(k-1)/2}
+}{
+\binom{T}{T_1}
+}\\
+&+ \sum_{k \in \mathcal{K},\, \text{k even}} \Phi_{(0, 0.001)}(x - k) \cdot 
+\frac{
+2 \binom{T - T_1 - 1}{k/2 - 1} \binom{T_1 - 1}{k/2 - 1}
+}{
+\binom{T}{T_1}
+}
+\end{align}
+
+where
+\begin{equation}
+\mathcal{K} =
+\begin{cases}
+\{1\}, & T_1 = 0,\; T_1 = T \\
+\{2, \ldots, 2T_1 + 1\}, & 0 < T_1 < \frac{T}{2} \\
+\{2, \ldots, 2T_1\}, & T_1 = \frac{T}{2} \\
+\{2, \ldots, 2(T - T_1) + 1\}, & \frac{T}{2} < T_1 < T
+\end{cases}
+\tag{16}
+\end{equation}
+
+The algorithm to compute the p-value for this test statistic is given by Algorithm 1.
+
+\begin{algorithm}
+\caption{Continuous Run-based Method \textit{p}-Values}
+\begin{algorithmic}[1]
+\Require Sample $\{I_1(p), \ldots, I_T(p)\}$ from the violation process
+\State Calculate the number of runs $K$ from the sample $\{I_1(p), \ldots, I_T(p)\}$
+\State Draw $\varepsilon \sim \mathcal{N}(0, 0.001^2)$
+\State Compute the test statistic: $R_{\text{VaR}} = K + \varepsilon$
+\State Compute the number of VaR violations: $T_1 = \sum_{t=1}^T I_t(p)$
+\State Define the set $\mathcal{K}$ of possible values of $K$ based on $T_1$ and $T$ using formula (16), and store in vector $\mathbf{K}$
+\ForAll{$k \in \mathbf{K}$}
+    \State Compute $\mathcal{P}(K = k)$ using formula (13)
+\EndFor
+\State Store the computed probabilities in vector $\mathbb{P}$
+\ForAll{$k \in \mathbf{K}$}
+    \State Compute $\Phi_{(0, 0.001)}(R_{\text{VaR}} - k)$
+\EndFor
+\State Store the results in vector $\mathbf{\Phi}$
+\State Multiply elementwise: $\mathbf{M} = \mathbb{P} \odot \mathbf{\Phi}$
+\If{one-sided test}
+    \State \textbf{(Left-sided)} Compute $F_{K+\varepsilon}(R_{\text{VaR}})$ by summing all elements of $\mathbf{M}$
+\ElsIf{right-sided}
+    \State \textbf{(Right-sided)} Compute $F_{K+\varepsilon}(R_{\text{VaR}})$ by summing all elements of $\mathbf{M}$ and the p-value would be 1-$F_{K+\varepsilon}(R_{\text{VaR}})$
+\ElsIf{two-sided}
+    \State  Compute $F_{K+\varepsilon}(R_{\text{VaR}})$ by summing all elements of $\mathbf{M}$ and the p-value would be $2\min\{1-F_{K+\varepsilon}(R_{\text{VaR}}), F_{K+\varepsilon}(R_{\text{VaR}})\}$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\newpage
+\section{Accuracy Test}
+To evaluate the performance of the above mentioned methods, we conduct both accuracy and power test. Specifically, we conduct a comparative study that includes five well-established representatives from the univariate VaR testing literature, including Christoffersen’s (1998) Markov chain test the generalized Markov chain test \( LR^{\text{gen,ind}}_M \), the GMM duration-based test \( J^h_{\text{ind}} \), the geometric VaR test \( LR^{\text{ind}}_{\text{geom}} \), and both discrete and continuous run-based test. These methods span distinct classes of approaches commonly used for assessing the independence of VaR violations. As the focus of this study is on violations of independence that may arise from underresponsive VaR models, left-sided critical values are used for the \( R_{\text{VaR}} \) test.
+
+The comparison is based on both statistical and practical considerations. Statistically, we assess the tests’ size and power. Size refers to the ability of a test to maintain the correct Type I error rate under the null, which is essential for ensuring appropriate risk models are not rejected more frequently than expected. Power is evaluated to determine each test's ability to detect deviations from the null when the model is misspecified. From a practical standpoint, we also consider implementation-related aspects, such as computational feasibility, numerical complexity, and relevance to real-world financial data.
+
+We perform a Monte Carlo simulation with 10,000 iterations for our accuracy test. For each iteration, the simulation design includes realistic sample sizes of 250, 500, 750, and 1000, and standard significance levels of 0.01, 0.05, and 0.1. The VaR levels considered are 1\% and 2.5\%, as recommended by the Basel framework, and the commonly used 5\% level.
+
+We directly generation the violation sequences by i.i.d.\ Bernoulli processes with the parameter \( p \) equal to the corresponding VaR level. Since $LR_M^{gen,ind}$ requires VaR forecast as an input, we generate a $R_t$ sequence by a GARCH(1,1) process. For $LR_M^{gen,ind}$, we choose $s=5, 10, 15$ as the order.
+
+Our results are presented in Table 1. As expected, generally, the rejection rates increase with both sample size and significance level, reflecting improved power and sensitivity in larger samples and more permissive testing thresholds.
+
+Firstly, $LR^{\mathrm{ind}}{\mathrm{geom}}$ demonstrates the highest rejection rates across nearly all configurations, particularly at lower nominal VaR levels (1\% and 2.5\%). This suggests that $LR^{\mathrm{ind}}{\mathrm{geom}}$ tends to reject correct models. For example, at the 5\% VaR level and 1000 observations, $LR^{\mathrm{ind}}{\mathrm{geom}}$ achieves empirical rejection rates of 0.053, 0.076, and 0.094 at the 1\%, 5\%, and 10\% significance levels respectively—substantially higher than any other test.
+
+By contrast, the traditional $LR^{\mathrm{ind}}_M$ and the generalized $LR^{\mathrm{gen,ind}}_M$ tests tend to under-reject, particularly at lower significance levels and smaller samples, suggesting lower sensitivity in detecting dependence. Their rejection rates are consistently below nominal levels, which could indicate conservativeness or low power in the test statistic under realistic settings.
+
+$R_{\mathrm{VaR}}$ displays reasonably stable rejection frequencies that align closely with the significance levels, especially at the 5\% VaR level. This is expected since the test is designed to control Type I error as mentioned earlier. Meanwhile, the durations-based statistic $J^{2}_{\mathrm{ind}}$ performs conservatively but shows more pronounced improvements in rejection rates with increased sample size and significance level, supporting its use as a complementary method when size control is a priority.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Size estimates of VaR violation independence tests.}
+\label{tab:size-tests}
+\vspace{1em}
+\textbf{Panel A: Backtesting at 0.01 significance level} \\
+\begin{tabularx}{\textwidth}{l *{12}{>{\centering\arraybackslash}X}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{1\% VaR}} 
+& \multicolumn{4}{c}{\textbf{2.5\% VaR}} 
+& \multicolumn{4}{c}{\textbf{5\% VaR}} \\
+
+Test & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 \\
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+\cmidrule(lr){10-13}
+$LR^{\mathrm{ind}}_M$ & 0.003 & 0.004 & 0.003 & 0.004 & 0.010 & 0.014 & 0.018 & 0.022 & 0.014 & 0.022 & 0.025 & 0.026 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}5)$ & 0.000 & 0.002 & 0.003 & 0.003 & 0.012 & 0.014 & 0.011 & 0.010 & 0.011 & 0.010 & 0.011 & 0.011 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}10)$ & 0.001 & 0.002 & 0.003 & 0.004 & 0.011 & 0.010 & 0.010 & 0.010 & 0.010 & 0.010 & 0.011 & 0.011 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}15)$ & 0.002 & 0.003 & 0.004 & 0.007 & 0.011 & 0.012 & 0.011 & 0.012 & 0.012 & 0.010 & 0.013 & 0.010 \\
+$J^{2}_{\mathrm{ind}}$ & 0.000 & 0.001 & 0.001 & 0.004 & 0.004 & 0.008 & 0.010 & 0.011 & 0.008 & 0.010 & 0.011 & 0.010 \\
+$R^D_{\mathrm{VaR}}$ & 0.003 & 0.002 & 0.003 & 0.004 & 0.005 & 0.006 & 0.006 & 0.006 & 0.008 & 0.007 & 0.007 & 0.008 \\
+$R_{\mathrm{VaR}}$ & 0.012 & 0.010 & 0.009 & 0.009 & 0.011 & 0.009 & 0.010 & 0.009 & 0.011 & 0.010 & 0.008 & 0.010 \\
+$LR_{\mathrm{ind}}^{\mathrm{geom}}$ & 0.140 & 0.084 & 0.085 & 0.096 & 0.044 & 0.044 & 0.090 & 0.1 & 0.032 & 0.038 & 0.05 & 0.053 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1em}
+\textbf{Panel B: Backtesting at 0.05 significance level} \\
+\begin{tabularx}{\textwidth}{l *{12}{>{\centering\arraybackslash}X}}
+\toprule
+& \multicolumn{4}{c}{\textbf{1\% VaR}} 
+& \multicolumn{4}{c}{\textbf{2.5\% VaR}} 
+& \multicolumn{4}{c}{\textbf{5\% VaR}} \\
+
+Test & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 \\
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+\cmidrule(lr){10-13}
+$LR^{\mathrm{ind}}_M$ & 0.016 & 0.013 & 0.021 & 0.018 & 0.042 & 0.054 & 0.066 & 0.064 & 0.111 & 0.146 & 0.152 & 0.154 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}5)$ & 0.012 & 0.011 & 0.015 & 0.016 & 0.056 & 0.056 & 0.055 & 0.052 & 0.051 & 0.049 & 0.050 & 0.050 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}10)$ & 0.008 & 0.016 & 0.023 & 0.031 & 0.060 & 0.055 & 0.050 & 0.055 & 0.051 & 0.050 & 0.050 & 0.052 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}15)$ & 0.010 & 0.026 & 0.036 & 0.054 & 0.057 & 0.048 & 0.053 & 0.053 & 0.052 & 0.048 & 0.054 & 0.052 \\
+$J^{2}_{\mathrm{ind}}$ & 0.001 & 0.003 & 0.005 & 0.010 & 0.011 & 0.020 & 0.026 & 0.027 & 0.019 & 0.027 & 0.032 & 0.031 \\
+$R^D_{\mathrm{VaR}}$ & 0.027 & 0.021 & 0.017 & 0.014 & 0.029 & 0.028 & 0.035 & 0.029 & 0.032 & 0.037 & 0.035 & 0.042 \\
+$R_{\mathrm{VaR}}$ & 0.051 & 0.051 & 0.048 & 0.051 & 0.052 & 0.049 & 0.053 & 0.045 & 0.048 & 0.049 & 0.045 & 0.051 \\
+$LR_{\mathrm{ind}}^{\mathrm{geom}}$ & 0.204 & 0.126 & 0.108 & 0.138 & 0.132 & 0.096 & 0.134 & 0.128 & 0.144 & 0.094 & 0.093 & 0.076 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1em}
+\textbf{Panel C: Backtesting at 0.1 significance level} \\
+\begin{tabularx}{\textwidth}{l *{12}{>{\centering\arraybackslash}X}}
+\toprule
+& \multicolumn{4}{c}{\textbf{1\% VaR}} 
+& \multicolumn{4}{c}{\textbf{2.5\% VaR}} 
+& \multicolumn{4}{c}{\textbf{5\% VaR}} \\
+
+Test & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 \\
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+\cmidrule(lr){10-13}
+$LR^{\mathrm{ind}}_M$ & 0.022 & 0.032 & 0.042 & 0.039 & 0.057 & 0.076 & 0.091 & 0.093 & 0.143 & 0.195 & 0.206 & 0.203 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}5)$ & 0.018 & 0.024 & 0.038 & 0.037 & 0.129 & 0.109 & 0.104 & 0.102 & 0.103 & 0.097 & 0.100 & 0.098 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}10)$ & 0.036 & 0.051 & 0.076 & 0.085 & 0.107 & 0.108 & 0.105 & 0.106 & 0.106 & 0.100 & 0.099 & 0.100 \\
+$LR^{\mathrm{gen,ind}}_M(s{=}15)$ & 0.035 & 0.068 & 0.108 & 0.104 & 0.113 & 0.103 & 0.103 & 0.100 & 0.104 & 0.102 & 0.107 & 0.094 \\
+$J^{2}_{\mathrm{ind}}$ & 0.011 & 0.010 & 0.010 & 0.019 & 0.019 & 0.031 & 0.041 & 0.050 & 0.031 & 0.051 & 0.061 & 0.065 \\
+$R^D_{\mathrm{VaR}}$ & 0.037 & 0.045 & 0.053 & 0.047 & 0.060 & 0.063 & 0.073 & 0.064 & 0.071 & 0.075 & 0.076 & 0.082 \\
+$R_{\mathrm{VaR}}$ & 0.100 & 0.100 & 0.097 & 0.099 & 0.103 & 0.101 & 0.104 & 0.096 & 0.100 & 0.100 & 0.093 & 0.103 \\
+$LR_{\mathrm{ind}}^{\mathrm{geom}}$ & 0.256 & 0.146 & 0.132 & 0.162 & 0.2 & 0.134 & 0.167 & 0.151 & 0.268 & 0.132 & 0.124 & 0.094 \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+
+\newpage
+
+\section{Power Test}
+The power study is designed to assess each test’s ability to detect clustering in VaR violations, which arises when the i.i.d. assumption is violated. To replicate the dynamics of real financial data, we generate returns from a GARCH(1,1) model while maintaining a constant VaR threshold. This approach naturally induces clusters of violations, with the degree of clustering quantified by the autocorrelation of squared returns.
+
+\subsection{Data Generating Process}
+We generate the $R_t$ sequence by a GARCH(1,1) process as follows
+
+\begin{align}
+    R_t &= \sqrt{h_t} Z_t, \quad Z_t \sim \mathcal{N}(0,1)\\
+    h_t &= \omega + \alpha_1 R_{t-1}^2 + \beta_1 h_{t-1}
+\end{align}
+
+Under this specification, the first-order autocorrelation of the squared returns is given analytically by
+\begin{equation}
+    \rho = \frac{\alpha_1^2 \beta_1}{1 - 2 \alpha_1 \beta_1 - \beta_1^2},
+\end{equation}
+and it declines exponentially, with the decay factor $\alpha_1 + \beta_1$ with the restriction
+\begin{equation}
+    (\alpha_1 + \beta_1)^2 + 2\alpha_1^2 < 1.
+\end{equation}
+
+When the above restriction is not met, the correlations of the squared returns are time varying. Then, the first order autocorrelation can be approximated as
+
+\begin{equation}
+    \rho = \alpha_1 + \frac{\beta_1}{3}
+\end{equation}
+
+We choose the GARCH parameters at the levels similar to
+the previous studies, e.g. $\omega = 0.01$, $\beta_1= 0.85$
+\cite{candelon2011backtesting, hass2006, christoffersen2004backtesting}. The $\alpha_1$ parameter are set to
+target the desired value of $\rho$. Table 2 presents the $\alpha_1$'s corresponding to the levels of $\rho$. Note that there is a decrease in $\alpha_1$ when $\rho = 0.3$ because the above mentioned restriction is not met.
+
+\begin{table}[htbp]
+\centering
+\caption{$\alpha_1$ Levels Corresponding to $\rho$ Levels}
+\label{tab:rho_alpha}
+\vspace{1em}
+\begin{tabular}{cc}
+
+$\rho$ & $\alpha_1$ \\
+\midrule
+0.100 & 0.107 \\
+0.150 & 0.117 \\
+0.200 & 0.124 \\
+0.250 & 0.130 \\
+0.300 & 0.017 \\
+0.350 & 0.067 \\
+0.400 & 0.117 \\
+0.450 & 0.167 \\
+0.500 & 0.217 \\
+0.550 & 0.267 \\
+0.600 & 0.317 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Results}
+Our empirical findings are summarized in Table 3. The test results reveal that the power of the various independence tests is primarily influenced by the magnitude of the autoregressive parameter $\alpha_1$, rather than the persistence parameter $\rho$. This pattern holds consistently across all simulation configurations, suggesting that the immediate sensitivity of the series plays a more critical role in detecting violations of independence than long-term dependence.
+
+Among the tests evaluated, $LR_{ind}^{geom}$ consistently shows the highest power across all settings, reaffirming its robustness and effectiveness, particularly in detecting short memory deviations. It is followed closely by $J^2_{ind}$, a test based on duration statistics, which also performs competitively in most configurations. These two tests, both grounded in the idea of exploiting clustering or duration between violations, show clear advantages over traditional approaches.
+
+In contrast to the findings of \textcite{malecka2024new}, we do not observe that the $R_{VaR}$ statistic dominates $LR_{ind}^{M,gen}$, regardless of the value of $s$. This challenges earlier claims about the superior performance of $R_{VaR}$ in small-sample or high-volatility regimes. Nevertheless, we do find that $R_{VaR}$ remains a strong competitor and notably outperforms the widely used $LR_{M}^{gen,ind}$ test in our simulations, particularly under settings with moderate clustering of exceedances. This highlights the importance of context-specific considerations in selecting independence tests and suggests that $R_{VaR}$ may still offer advantages over some legacy methods, even if it does not consistently outperform the most recently proposed alternatives.
+
+\newpage
+
+\begin{table}[htbp]
+\centering
+\caption{Power of independence tests under clustered VaR violations generated from GARCH(1,1).}
+\label{tab:power-panels}
+
+\begin{tabular}{ccccccccccccc}
+&\multicolumn{4}{l}{\textbf{Panel A: $LR^{\mathrm{ind}}_M$}}  &\multicolumn{4}{l}{\textbf{Panel B: $LR^{\mathrm{gen,ind}}_M(s=5)$}} &\multicolumn{4}{l}{\textbf{Panel C: $LR^{\mathrm{gen,ind}}_M(s=10)$}}\\
+\toprule
+$\rho$ & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000\\
+\midrule
+0.10 & 0.150 & 0.245 & 0.371 & 0.406 & 0.222 & 0.389 & 0.560 & 0.679 & 0.236 & 0.461 & 0.635 & 0.760\\
+0.15 & 0.170 & 0.302 & 0.439 & 0.491 & 0.281 & 0.488 & 0.675 & 0.792 & 0.308 & 0.584 & 0.757 & 0.863\\
+0.20 & 0.177 & 0.326 & 0.488 & 0.564 & 0.314 & 0.562 & 0.754 & 0.859 & 0.361 & 0.659 & 0.832 & 0.920\\
+0.25 & 0.190 & 0.367 & 0.527 & 0.615 & 0.346 & 0.608 & 0.802 & 0.896 & 0.398 & 0.709 & 0.872 & 0.945\\
+0.30 & 0.075 & 0.088 & 0.203 & 0.154 & 0.053 & 0.058 & 0.058 & 0.063 & 0.052 & 0.054 & 0.055 & 0.059\\
+0.35 & 0.102 & 0.141 & 0.246 & 0.222 & 0.100 & 0.143 & 0.192 & 0.258 & 0.092 & 0.156 & 0.212 & 0.277\\
+0.40 & 0.170 & 0.290 & 0.426 & 0.500 & 0.278 & 0.488 & 0.668 & 0.793 & 0.310 & 0.569 & 0.748 & 0.864\\
+0.45 & 0.280 & 0.585 & 0.805 & 0.900 & 0.549 & 0.884 & 0.983 & 0.997 & 0.648 & 0.948 & 0.996 & 0.999\\
+0.50 & 0.495 & 0.898 & 0.984 & 0.997 & 0.876 & 0.997 & 1.000 & 1.000 & 0.937 & 1.000 & 1.000 & 1.000\\
+0.55 & 0.702 & 0.980 & 0.999 & 1.000 & 0.986 & 1.000 & 1.000 & 1.000 & 0.997 & 1.000 & 1.000 & 1.000\\
+0.60 & 0.811 & 0.995 & 1.000 & 1.000 & 0.997 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000\\
+\bottomrule
+
+&\multicolumn{4}{l}{\textbf{Panel D: $LR^{\mathrm{gen,ind}}_M(s=15)$}} &\multicolumn{4}{l}{\textbf{Panel E: $J^2_{\mathrm{ind}}$ }} & \multicolumn{4}{l}{\textbf{Panel F: $R_{\mathrm{VaR}}$}}\\
+\toprule
+$\rho$ & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000 & 250 & 500 & 750 & 1000\\
+\midrule
+0.10 & 0.227 & 0.452 & 0.628 & 0.741 & 0.162 & 0.395 & 0.581 & 0.690 & 0.118 & 0.225 & 0.337 & 0.385\\
+0.15 & 0.302 & 0.577 & 0.758 & 0.863 & 0.238 & 0.523 & 0.712 & 0.826 & 0.144 & 0.284 & 0.408 & 0.474\\
+0.20 & 0.363 & 0.656 & 0.835 & 0.922 & 0.287 & 0.604 & 0.800 & 0.901 & 0.151 & 0.309 & 0.468 & 0.553\\
+0.25 & 0.405 & 0.711 & 0.874 & 0.947 & 0.323 & 0.670 & 0.851 & 0.935 & 0.165 & 0.348 & 0.507 & 0.608\\
+0.30 & 0.056 & 0.051 & 0.053 & 0.054 & 0.016 & 0.030 & 0.036 & 0.042 & 0.036 & 0.046 & 0.058 & 0.056\\
+0.35 & 0.087 & 0.142 & 0.194 & 0.246 & 0.052 & 0.112 & 0.167 & 0.213 & 0.072 & 0.110 & 0.160 & 0.170\\
+0.40 & 0.305 & 0.571 & 0.742 & 0.860 & 0.232 & 0.510 & 0.700 & 0.828 & 0.142 & 0.271 & 0.399 & 0.486\\
+0.45 & 0.674 & 0.960 & 0.996 & 1.000 & 0.605 & 0.953 & 0.995 & 1.000 & 0.267 & 0.581 & 0.807 & 0.899\\
+0.50 & 0.954 & 1.000 & 1.000 & 1.000 & 0.944 & 1.000 & 1.000 & 1.000 & 0.564 & 0.915 & 0.987 & 0.998\\
+0.55 & 0.999 & 1.000 & 1.000 & 1.000 & 0.999 & 1.000 & 1.000 & 1.000 & 0.769 & 0.986 & 1.000 & 1.000\\
+0.60 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.864 & 0.997 & 1.000 & 1.000\\
+\bottomrule
+
+&\multicolumn{4}{l}{\textbf{Panel G: $R^D_{\mathrm{VaR}}$}} &\multicolumn{4}{l}{\textbf{Panel H: $LR^{\mathrm{geom}}_{\mathrm{ind}}$}} \\
+\toprule
+$\rho$ & 250 & 500 & 750 & 1000 $\rho$ & 250 & 500 & 750 & 1000\\
+\midrule
+0.10 & 0.163 & 0.267 & 0.361 & 0.423 & 0.529 & 0.779 & 0.866 & 0.937 &&&&\\
+0.15 & 0.190 & 0.324 & 0.429 & 0.517 & 0.593 & 0.835 & 0.934 & 0.977 &&&&\\
+0.20 & 0.203 & 0.351 & 0.490 & 0.592 & 0.623 & 0.879 & 0.964 & 0.993 &&&&\\
+0.25 & 0.214 & 0.389 & 0.526 & 0.642 & 0.634 & 0.916 & 0.983 & 0.992&&&&\\
+0.30 & 0.061 & 0.067 & 0.070 & 0.075 & 0.122 & 0.169 & 0.204 & 0.207&&&&\\
+0.35 & 0.108 & 0.138 & 0.177 & 0.204 & 0.284 & 0.435 & 0.524 & 0.627 &&&&\\
+0.40 & 0.191 & 0.311 & 0.421 & 0.525 & 0.575 & 0.841 & 0.939 & 0.968 &&&&\\
+0.45 & 0.326 & 0.616 & 0.818 & 0.912 & 0.77 & 0.99 & 0.999 & 1.000 &&&&\\
+0.50 & 0.608 & 0.923 & 0.988 & 0.999 & 1.000 & 1.000 & 1.000 & 1.000 &&&&\\
+0.55 & 0.795 & 0.988 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 &1.000 &&&&\\
+0.60 & 0.882 & 0.998 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 &&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\newpage
+
+
+\section{Empirical Application}
+We benchmark the various independence tests with using the closing price of S\&P 500 index from January 2019 to May 2020. The value, return, and 20-days volatility is presented in Figure 1. We chose this period because it contain both normal and extreme volatility.
+
+The test procedures are as follows. At the end of each month, we conduct all eight tests using VaR generated from 8 VaR models: historical simulation, filtered historical simulation, GARCH-normal, GARCH-t, GJR-GARCH-normal, GJR-GARCH-t, normal, and Student's t. Each month, we set $T=500$  and use 500 datapoints to conduct one-step ahead forecast for $VaR_p(R_t)$. In total, we have 8 $VaR$ models, 8 independence test, and 17 months.
+
+\begin{figure}
+\begin{center}
+    \caption{Value, return, and volatility of S\&P500 index from January 2019 to May 2020}
+    \includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{fig1_1.png}
+\end{center}
+\end{figure}
+
+\subsection{VaR Models}
+\subsubsection{Normal and Student's t Model}
+Under these models, $R_t$ is fitted into a normal or Student's t distribution. 
+
+The $VaR_p{(R_t)}$ is forecasted from the mean and the variance estimated from a normal distribution.
+\begin{equation}
+\mathrm{VaR}^{\text{normal}}_p(R_t) = \hat{\mu} + \hat{\sigma} \Phi^{-1}(p)
+\end{equation}
+
+where $\Phi$ denotes the cumulative distribution function of the standard normal distribution, 
+and $\hat{\mu}$ and $\hat{\sigma}$ are the sample mean and standard error, respectively.
+
+If the returns $R_t$ follow the Student's $t$ distribution with $\nu$ degrees of freedom, 
+that is, $R_t = R \sim \mathcal{S}_\nu$, $\nu > 0$, a $p$ VaR forecast is
+
+\begin{equation}
+\mathrm{VaR}^{\text{Student-}t}_p(R_t) = \hat{\mu} + \hat{\sigma} \sqrt{\frac{\nu - 2}{\nu}} 
+F^{-1}_{\mathcal{S}_\nu}(p)
+\end{equation}
+
+where $F^{-1}_{\mathcal{S}_\nu}$ denotes the inverse cumulative distribution function 
+of the Student’s $t$ distribution with $\nu$ degrees of freedom.
+
+\subsubsection{GARCH-Normal and GARCH-t}
+
+\begin{align}
+R_t &= \mu_t^{\text{GARCH}} + \sigma_t^{\text{GARCH}} Z_t, \quad Z_t \sim \text{iid} \\
+\sigma_t^{2,\text{GARCH}} &= \omega + \alpha_1 Z_{t-1}^2 + \beta_1 \sigma_{t-1}^2
+\end{align}
+
+\noindent
+where \( \omega > 0 \), \( \alpha_1 \geq 0 \), \( \beta_1 \geq 0 \). 
+
+If $Z_t \sim N$, then the VaR forecast:
+
+\begin{equation}
+\text{VaR}_p^{\text{GARCH-normal}}(R_t) = \hat{\mu}_t^{\text{GARCH}} + \hat{\sigma}_t^{\text{GARCH}} \Phi^{-1}(p)
+\end{equation}
+
+If the innovations \( Z_t \) follow the Student's \( t \)-distribution with \( df =\nu \), then:
+
+\begin{equation}
+\text{VaR}_p^{\text{GARCH--Student-}t}(R_t) = \hat{\mu}_t^{\text{GARCH}} + \hat{\sigma}_t^{\text{GARCH}} \sqrt{\frac{\nu - 2}{\nu}} F_{\nu}^{-1}(p)
+\end{equation}
+
+where \( F_{\nu}^{-1}(p) \) is the inverse cumulative distribution function of the Student's \( t \)-distribution with \( \nu \) degrees of freedom.
+
+
+
+
+\subsubsection{GJR-GARCH-Normal and GJR-GARCH-t}
+\begin{equation}
+R_t = \mu_t^{\text{GJR--GARCH}} + \sigma_t^{\text{GJR--GARCH}} Z_t, \quad Z_t \sim \text{iid}
+\end{equation}
+
+\begin{equation}
+\sigma_t^{2,\text{GJR--GARCH}} = \omega + \left( \alpha_1 + \gamma \, \mathbf{1}_{\{Z_{t-1} < 0\}} \right) Z_{t-1}^2 + \beta_1 \sigma_{t-1}^{2,\text{GJR--GARCH}}
+\end{equation}
+If the error follows a normal distribution, 
+\begin{equation}
+\text{VaR}_p^{\text{GJR--GARCH--normal}}(R_t) = \hat{\mu}_t^{\text{GJR--GARCH}} + \hat{\sigma}_t^{\text{GJR--GARCH}} \Phi^{-1}(p)
+\end{equation}
+If the error follows a t distribution, 
+
+\begin{equation}
+\text{VaR}_p^{\text{GJR--GARCH--t}}(R_t) = \hat{\mu}_t^{\text{GJR--GARCH}} + \hat{\sigma}_t^{\text{GJR--GARCH}} \sqrt{\frac{\nu - 2}{\nu}} F_{\nu}^{-1}(p)
+\end{equation}
+
+\subsubsection{Historical Simulation and Filtered Historical Simulation}
+
+The historical simulation methods use the $p$th percentile of the previous returns.
+\begin{equation}
+\mathrm{VaR}^{\text{HS}}_p(R_t) = R_{(Tp)}
+\end{equation}
+
+where $\{R_{t-T}, \ldots, R_{t-1}\}$ is the sample of returns and $R_{(r)}$ denotes a rank statistic of order $r$ from this sample. For conducting the historical simulation procedure, we use samples of 250 observations.
+
+The filtered historical simulation has two parts. First, fit the $Tp$ order of the sample with a GARCH(1,1) model. Then use the estimated mean and variacne to calculate the z-score of $R_{Tp}$. Mathematically,
+
+\begin{equation}
+\hat{Z}_t = \frac{R_t - \hat{\mu}_t^{\text{GARCH}}}{\hat{\sigma}_t^{\text{GARCH}}}
+\end{equation}
+
+\bigskip
+
+It follows that the \( p \) VaR is given by
+
+\begin{equation}
+\text{VaR}_p^{\text{FHS}}(R_t) = \hat{\mu}_t^{\text{GARCH}} + \hat{\sigma}_t^{\text{GARCH}} \hat{Z}_{(Tp)}
+\end{equation}
+
+\noindent
+where \( \hat{Z}_{(r)} \) denotes the sample rank statistic of order \( r \) from \( \{ \hat{Z}_{t-T}, \ldots, \hat{Z}_{t-1} \} \).
+
+\subsection{Results}
+The results are presented in Figure 2. Each panel corresponds to a specific test under different Value-at-Risk (VaR) model specifications. The red dashed line denotes the 0.05 significance level.
+
+Across the panels, the $LR^{\text{geom}}_{\text{ind}}$ test emerges as the most powerful, frequently dropping all but GARCH-t and GJR-GARCH-t under the threshold. This suggests strong evidence of temporal dependence in the sequence of exceedances, particularly during volatile periods such as the COVID-19 market crash in early 2020. Similarly, the generalized likelihood ratio tests $LR^{\text{gen,ind}}_M(s=5,10,15)$ show consistent rejections under these specifications, with $s=10$ striking a balance between sensitivity and stability.
+
+In contrast, the classical likelihood ratio test $LR^{\text{ind}}_M$ seldom falls below the 0.05 level after early 2020, indicating limited ability to detect violations of independence. The durations-based test $J^2_{\text{ind}}$ exhibits a more conservative profile, with rare but targeted rejections during stress periods, and performs similar to the most powerful $LR^{\text{geom}}_{\text{ind}}$. The $R_{\text{VaR}}$ and $R^D_{\text{VaR}}$ tests also show some sensitivity during the period with extreme volatility, though their test values generally remain near the threshold, pointing to moderate power but reasonable size control.
+
+Overall, these results corroborate simulation findings: $LR^{\text{geom}}_{\text{ind}}$ and generalized durations-based methods are most effective at identifying dependence in real-world VaR violations, especially under heavy-tailed and nonlinear dynamics.
+
+
+\begin{figure}
+\begin{center}
+    \caption{p-values from VaR tests applied to S\&P500 index from January 2019 to May 2020}
+    \includegraphics[width=\textwidth,height=\textheight,keepaspectratio]{fig2.png}
+\end{center}
+\end{figure}
+
+
+\newpage
+
+\section{Conclusion}
+We conducted a comprehensive evaluation of six prominent statistical tests designed to assess the independence of violations in Value-at-Risk (VaR) models. These tests include a diverse set of approaches and methods, ranging from simple Markov chain--based procedures to more sophisticated methods that account for dynamic dependencies in the violation process. Among them, the Markov chain--based tests stand out for their ease of implementation and minimal computational burden, making them particularly appealing for routine backtesting applications. In contrast, the continuous runs-based test shows its ability to precisely control Type I error rates, especially in small samples, through the use of an exact finite-sample distribution.
+
+Our analysis, including both Monte Carlo simulations and empirical validation using financial data from the COVID-19 market crisis, reveals notable differences in the power and reliability of the tests. Among all procedures evaluated, the geometric-VaR test, $LR_{\text{ind}}^{\text{geom}}$, consistently outperforms others in terms of statistical power. It demonstrates strong ability to detect violations of the independence assumption, both in simulated environments and in real-world settings. These results suggest that while simpler methods remain useful for baseline monitoring, more advanced tests such as $LR_{\text{ind}}^{\text{geom}}$ may provide critical improvements in detecting model misspecification and enhancing the robustness of risk management practices despite being more computationally demanding.
+
+\nocite{*}
+
+
+\newpage
+\printbibliography
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

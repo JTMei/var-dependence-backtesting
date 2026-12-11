@@ -1,38 +1,30 @@
 # Reproducibility and interpretation
 
-This repository preserves thesis-era research logic. The full simulations and empirical analysis have not been rerun or certified. The following observations come from inspection of the supplied thesis and code; they are documented rather than silently corrected.
+The current Python modules correct the issues found during organization. See [CHANGES.md](CHANGES.md) for each implementation decision and [VALIDATION.md](VALIDATION.md) for the checks performed.
 
-Cell numbers below are **zero-based** positions in the supplied notebooks; removing outputs does not change those positions.
+## What was verified
 
-## Empirical workflow
+The reusable functions pass focused offline unit/regression tests. All four notebooks execute in a real Jupyter kernel with `RUN_EXPERIMENTS=False`. The unsigned PDF compiles from the supplied LaTeX with resolved references, and its 22 pages were visually inspected.
 
-- **Altered plotted series:** `empirical_Data3.ipynb`, cell 11, sets `sp500LRres3D[:, 5, 7]` to `sp500LRres3D[:, 5, 4]` plus Gaussian noise. This replaces a geometric-VaR p-value series with a different test's series plus random noise. Cell 12 plots this altered array. The resulting panel must not be interpreted as computed geometric-VaR evidence. The intent of this line is unknown. Recompute from unmodified estimates before making claims based on that panel.
-- **Date alignment:** cells 8 and 9 reuse `training_dates` ending in May 2020 while iterating across monthly return windows. Forecasts and realized returns can therefore refer to different dates. Each window needs its corresponding dates and strictly prior estimation history before empirical conclusions can be revalidated.
-- **Undefined variable:** cell 1's `fhistoricalVaR` uses `cond_sigma` without defining it. Earlier versions contain a definition, but choosing and validating the appropriate filtered historical simulation method requires a research decision.
-- **Model and test labels:** model lists in plotting cells do not match the order returned by `get_8VaR`: its fourth item is GJR-GARCH-Normal and its fifth is GARCH-t. The lag-15 generalized Markov label also incorrectly says `LRgeom`. Read computation order rather than plot labels when tracing results.
-- **Moving data window:** `history(period="15y")` changes with the download date. Fix dates, price adjustment settings and an independently obtained historical snapshot before replication. No market-data snapshot was supplied.
-- **Model specification:** Student's t forecast quantiles use a supplied `nu` even when fitting a Student's t GARCH model. Verify the intended thesis specification before changing this behavior. Exploratory peaks-over-threshold helpers are outside the eight-model comparison and are not validated.
+## What was deliberately not run
 
-## Simulation workflow
+At the author's request, the thesis Monte Carlo grids, empirical market-data analysis and figure generation were not rerun. No prices were downloaded. The original `ptest_results.json`, historical figure PNGs and numerical tables in the thesis remain untouched. A passing unit test does not certify those historical results.
 
-- `rep.ipynb` uses VaR levels 1%, 5%, 10% in the accuracy grid, while thesis prose describes 1%, 2.5%, 5%. Resolve this discrepancy before claiming exact replication.
-- Cell 14 divides geometric-test rejection counts by sample length (`leng`), despite 2,000 simulation repetitions. These quantities are not valid rejection-rate estimates as written. That cell also uses GARCH parameters whose alpha plus beta exceeds one and redraws failed optimizations. Revisit the simulation design and report failure rates explicitly.
-- The saved power JSON has seven tests in function-return order; the table-export labels in cell 10 use a different ordering. Cell 21 treats a DataFrame as a list and loops over eight entries although the geometric result vector has one value. The original notebook contains a saved `AttributeError` there and a `KeyboardInterrupt` in cell 17.
-- Simulation and randomized-test seeds were not fixed in the original notebooks. The added example fixes its own seed only. It does not recover the thesis random streams.
-- Full-sample quantiles in `generate_violations` are part of the simulation construction; they are not out-of-sample trading forecasts.
+## Historical results and current code
 
-## Statistical implementation review
+The thesis reported high detection power for geometric-VaR and contrasts between size control and power. Those remain historical conclusions. The old empirical notebook reused a date window and replaced one plotted geometric-VaR series with another test's values plus noise. Both behaviors have been removed from the maintained code, but the historical PDF and figures are preserved as requested. New computations can therefore differ materially from the thesis.
 
-The original helpers remain unchanged. Their edge cases, likelihood construction, duration censoring, Markov transition denominators, geometric-model parameter bounds and null estimation require a dedicated statistical review before production use. `safe_log` can emit divide-by-zero warnings because NumPy evaluates both branches. Empty or degenerate violation sequences are not uniformly handled. A successful import or illustrative p-value check is not mathematical validation.
+The original accuracy code used 1%, 5%, 10% VaR while the thesis prose and table headings use 1%, 2.5%, 5%. The maintained grid follows the thesis. There is no recovered historical price snapshot, dependency lockfile, or random seed, so exact replication is not established.
 
-Reported high power should be considered alongside empirical size: an over-rejecting test can appear powerful without providing a fair comparison. A future revision should fix the documented defects, rerun controlled experiments, and distinguish corrected results from the thesis archive.
+## Retained methodological assumptions
 
-## Checks performed for this portfolio
+- Generalized Markov tests keep the truncated-history convention near the start of a sequence. The duration polynomial keeps the original first-duration convention.
+- Continuous runs uses Gaussian smoothing SD=0.001, matching Algorithm 1 despite inconsistent notation elsewhere in the thesis.
+- GARCH-t quantiles retain explicit nu=6, while static Student-t uses nu=8. Fitted degrees of freedom are an optional alternative, not silently substituted.
+- Geometric-VaR retains the thesis parameter bounds and chi-square(2) reference distribution. Parameters lie on a boundary under the null, and constant VaR cannot identify a and c separately. Software corrections do not resolve those inferential limitations.
+- The thesis power grid retains high-rho nonstationary GARCH settings, with a warning and finite initialization. These should not be interpreted as stationary return models. The corrected geometric size routine uses stationary parameters.
+- Geometric optimizer failures are counted separately; rates use all attempted repetitions and are lower bounds when failures occur. There are no redraw-until-success loops.
+- Constant indicators receive no-rejection values for nonrandomized tests when there is no dependence information. Randomized runs preserves the stated randomization. Empty, nonbinary and misaligned inputs are rejected.
+- Monte Carlo calibration retains the plug-in violation probability. Ties and finite-simulation correction are handled, but exact calibration under the composite null is not asserted.
 
-- Python syntax and notebook JSON structure checked.
-- Source comparison checks confirm research-code preservation apart from the documented output path.
-- Saved JSON checked for 44 parameter combinations, seven finite frequencies per combination, and values in [0, 1].
-- Added offline example executed against the original helper module; this is a limited runtime check, not a full replication.
-- Source hashes recorded; signed documents, R materials and machine caches excluded.
-
-Exact environment versions and check results are recorded in `VALIDATION.md` after execution. No claim is made that a clean installation of the unpinned dependency list reproduces the original Python 3.11.7 environment.
+The project studies risk-forecast violations, not strategy returns, transaction costs or trading profitability.

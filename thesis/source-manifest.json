@@ -1,0 +1,37 @@
+[
+  {
+    "source_in_zip": "fig1_1.png",
+    "destination": "fig1_1.png",
+    "source_sha256": "435ef3fa5b722accfab1dd735bfa21a1ee553bf76c2a87409b86bd68e666f15d",
+    "destination_sha256": "435ef3fa5b722accfab1dd735bfa21a1ee553bf76c2a87409b86bd68e666f15d",
+    "change": "Unchanged"
+  },
+  {
+    "source_in_zip": "fig2.png",
+    "destination": "fig2.png",
+    "source_sha256": "5cec6dc0ae66d6fbb396c2ec4d5bccd0d66e6bb4af1f8361177304301ffba091",
+    "destination_sha256": "5cec6dc0ae66d6fbb396c2ec4d5bccd0d66e6bb4af1f8361177304301ffba091",
+    "change": "Unchanged"
+  },
+  {
+    "source_in_zip": "ref.bib",
+    "destination": "ref.bib",
+    "source_sha256": "d5fe7eed2bf59c2a2a5b035a68632e26dfc65bf204b31b558a20a3d32a54e3ea",
+    "destination_sha256": "d5fe7eed2bf59c2a2a5b035a68632e26dfc65bf204b31b558a20a3d32a54e3ea",
+    "change": "Unchanged"
+  },
+  {
+    "source_in_zip": "table.tex",
+    "destination": "table.tex",
+    "source_sha256": "6a4623bb895194da27c60de09acceeb806accecf38b2c3255eab7759dae36ea2",
+    "destination_sha256": "6a4623bb895194da27c60de09acceeb806accecf38b2c3255eab7759dae36ea2",
+    "change": "Unchanged"
+  },
+  {
+    "source_in_zip": "thesis_main.tex",
+    "destination": "thesis_unsigned.tex",
+    "source_sha256": "454a929451b650605587154457f41b884fac2305153c3968a9ce766635b3bdef",
+    "destination_sha256": "97bf0a5ef830b84cdcbeac2003c5a2657ce6d4ff1ef0d29dfd297766ab8f0197",
+    "change": "Approval page omitted; graphicx added; body unchanged"
+  }
+]

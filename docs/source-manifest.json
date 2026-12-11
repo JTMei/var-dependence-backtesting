@@ -3,36 +3,41 @@
     "source": "code/empirical_Data.ipynb",
     "destination": "code/empirical_Data.ipynb",
     "source_sha256": "c276958c4e3dfc2518cdfb93625d4613c37ac0e2abea9dc867226e4f1c163ece",
-    "destination_sha256": "df13dc6a7f45026e149fb690b4d4cbf2269511af610c1e1217798be285c28664",
-    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+    "destination_sha256": "26d5ea08ca8977f820c88202e82a1a16c06c48aebe2b4dd8fcc19cdddcd1de18",
+    "change": "Maintained implementation or module-backed notebook; see docs/CHANGES.md. No thesis experiments rerun.",
+    "initial_portfolio_sha256": "df13dc6a7f45026e149fb690b4d4cbf2269511af610c1e1217798be285c28664"
   },
   {
     "source": "code/empirical_Data2.ipynb",
     "destination": "code/empirical_Data2.ipynb",
     "source_sha256": "db25ede5e0844b639cce5c519e1403dcddafc38f9fa0587011c078b470ca7dab",
-    "destination_sha256": "2584695c99b1afb3be165c51615cff0a9ed645ae9bdda1000f9e0c12ebe519ea",
-    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+    "destination_sha256": "89133a09ff12b94c1fd93bd2795834904a77917120e23d41772a8266c18706eb",
+    "change": "Maintained implementation or module-backed notebook; see docs/CHANGES.md. No thesis experiments rerun.",
+    "initial_portfolio_sha256": "2584695c99b1afb3be165c51615cff0a9ed645ae9bdda1000f9e0c12ebe519ea"
   },
   {
     "source": "code/empirical_Data3.ipynb",
     "destination": "code/empirical_Data3.ipynb",
     "source_sha256": "e6123018f1e06caf991cfcad426f532ad8216fafa5a8917fdf201810d7bc8b3d",
-    "destination_sha256": "b3d608335e8e96177952682941cc4f7d3e30dc991225bdd8e0c4e37edfea106c",
-    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+    "destination_sha256": "7660f018abe33698e303623def068a49c53ec67f4f72b6bf8566d6b74440d907",
+    "change": "Maintained implementation or module-backed notebook; see docs/CHANGES.md. No thesis experiments rerun.",
+    "initial_portfolio_sha256": "b3d608335e8e96177952682941cc4f7d3e30dc991225bdd8e0c4e37edfea106c"
   },
   {
     "source": "code/rep.ipynb",
     "destination": "code/rep.ipynb",
     "source_sha256": "e76897f9b1bdb8fdad1c7aa45f50f79575a8985d54d6bd5f88651a51e15b93ac",
-    "destination_sha256": "4d433e261b3c4e60febe90a4c63335386d31493d4b559074ed6e1ee256d89fca",
-    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+    "destination_sha256": "64cd3c8ab0c3fb695dbac16d89aeb7eaf122bd5dff10de0d86c8f031b2d2b016",
+    "change": "Maintained implementation or module-backed notebook; see docs/CHANGES.md. No thesis experiments rerun.",
+    "initial_portfolio_sha256": "4d433e261b3c4e60febe90a4c63335386d31493d4b559074ed6e1ee256d89fca"
   },
   {
     "source": "code/test_functions.py",
     "destination": "code/test_functions.py",
     "source_sha256": "7e9305f02fd6ccbe6a12f0f549276d858d93756d8316eb08f8dad5974a0e752c",
-    "destination_sha256": "7e9305f02fd6ccbe6a12f0f549276d858d93756d8316eb08f8dad5974a0e752c",
-    "change": "Unchanged"
+    "destination_sha256": "e162e7800f45ff04387567abc8838589a033d5c5bff3c2f06ae2aac53fea3055",
+    "change": "Maintained implementation or module-backed notebook; see docs/CHANGES.md. No thesis experiments rerun.",
+    "initial_portfolio_sha256": "7e9305f02fd6ccbe6a12f0f549276d858d93756d8316eb08f8dad5974a0e752c"
   },
   {
     "source": "code/ptest_results.json",

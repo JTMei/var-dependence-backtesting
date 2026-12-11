@@ -16,3 +16,13 @@ code/plots/
 code/test_plots/
 code/value_return_volatility.png
 *.pdf
+!thesis/thesis_unsigned.pdf
+*.aux
+*.bcf
+*.blg
+*.log
+*.run.xml
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
