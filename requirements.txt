@@ -1,0 +1,10 @@
+# Inferred dependencies, not the original thesis environment lockfile.
+numpy
+pandas
+scipy
+arch
+matplotlib
+tqdm
+yfinance
+jinja2
+jupyterlab

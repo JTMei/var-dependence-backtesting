@@ -1,0 +1,107 @@
+[
+  {
+    "source": "code/empirical_Data.ipynb",
+    "destination": "code/empirical_Data.ipynb",
+    "source_sha256": "c276958c4e3dfc2518cdfb93625d4613c37ac0e2abea9dc867226e4f1c163ece",
+    "destination_sha256": "df13dc6a7f45026e149fb690b4d4cbf2269511af610c1e1217798be285c28664",
+    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+  },
+  {
+    "source": "code/empirical_Data2.ipynb",
+    "destination": "code/empirical_Data2.ipynb",
+    "source_sha256": "db25ede5e0844b639cce5c519e1403dcddafc38f9fa0587011c078b470ca7dab",
+    "destination_sha256": "2584695c99b1afb3be165c51615cff0a9ed645ae9bdda1000f9e0c12ebe519ea",
+    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+  },
+  {
+    "source": "code/empirical_Data3.ipynb",
+    "destination": "code/empirical_Data3.ipynb",
+    "source_sha256": "e6123018f1e06caf991cfcad426f532ad8216fafa5a8917fdf201810d7bc8b3d",
+    "destination_sha256": "b3d608335e8e96177952682941cc4f7d3e30dc991225bdd8e0c4e37edfea106c",
+    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+  },
+  {
+    "source": "code/rep.ipynb",
+    "destination": "code/rep.ipynb",
+    "source_sha256": "e76897f9b1bdb8fdad1c7aa45f50f79575a8985d54d6bd5f88651a51e15b93ac",
+    "destination_sha256": "4d433e261b3c4e60febe90a4c63335386d31493d4b559074ed6e1ee256d89fca",
+    "change": "Cleared outputs, execution counts and cell metadata; replaced local figure-output path in empirical_Data3 only. Research logic unchanged."
+  },
+  {
+    "source": "code/test_functions.py",
+    "destination": "code/test_functions.py",
+    "source_sha256": "7e9305f02fd6ccbe6a12f0f549276d858d93756d8316eb08f8dad5974a0e752c",
+    "destination_sha256": "7e9305f02fd6ccbe6a12f0f549276d858d93756d8316eb08f8dad5974a0e752c",
+    "change": "Unchanged"
+  },
+  {
+    "source": "code/ptest_results.json",
+    "destination": "code/ptest_results.json",
+    "source_sha256": "9ba2ce8cc5de56d2f8e10331cdf7dc6ccc6c8866d25a1a92f9c622b723d4e82b",
+    "destination_sha256": "9ba2ce8cc5de56d2f8e10331cdf7dc6ccc6c8866d25a1a92f9c622b723d4e82b",
+    "change": "Unchanged"
+  },
+  {
+    "source": "thesis/images/all_tests_timeseries.png",
+    "destination": "figures/all_tests_timeseries.png",
+    "source_sha256": "9b869f6acc6b83df578c92587f271f029157d8ccd80a09416ecef2ba8a2c3cc8",
+    "destination_sha256": "9b869f6acc6b83df578c92587f271f029157d8ccd80a09416ecef2ba8a2c3cc8",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/fig1.png",
+    "destination": "figures/fig1.png",
+    "source_sha256": "447c8c9211c4d09349ca1439632230f5b5eca961b95359b5126506862188b3ef",
+    "destination_sha256": "447c8c9211c4d09349ca1439632230f5b5eca961b95359b5126506862188b3ef",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/fig1_1.png",
+    "destination": "figures/fig1_1.png",
+    "source_sha256": "435ef3fa5b722accfab1dd735bfa21a1ee553bf76c2a87409b86bd68e666f15d",
+    "destination_sha256": "435ef3fa5b722accfab1dd735bfa21a1ee553bf76c2a87409b86bd68e666f15d",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/fig2.png",
+    "destination": "figures/fig2.png",
+    "source_sha256": "5cec6dc0ae66d6fbb396c2ec4d5bccd0d66e6bb4af1f8361177304301ffba091",
+    "destination_sha256": "5cec6dc0ae66d6fbb396c2ec4d5bccd0d66e6bb4af1f8361177304301ffba091",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/Screenshot 2025-04-29 211133.png",
+    "destination": "figures/Screenshot 2025-04-29 211133.png",
+    "source_sha256": "0c3547a02c590e2b975dd0e87cc0f711ee0b594aa859ea8bdcfd26731e3d2e6d",
+    "destination_sha256": "0c3547a02c590e2b975dd0e87cc0f711ee0b594aa859ea8bdcfd26731e3d2e6d",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/table1_A.png",
+    "destination": "figures/table1_A.png",
+    "source_sha256": "b3bafa3467f09326adaa95211910d3798648d636cda7c60a1b8823c5cd1151d6",
+    "destination_sha256": "b3bafa3467f09326adaa95211910d3798648d636cda7c60a1b8823c5cd1151d6",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/table1_b.png",
+    "destination": "figures/table1_b.png",
+    "source_sha256": "c8b18abe1e114885716aacb5043d8dd049a5afc09dc2475b59c29930013f36eb",
+    "destination_sha256": "c8b18abe1e114885716aacb5043d8dd049a5afc09dc2475b59c29930013f36eb",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/table1_c.png",
+    "destination": "figures/table1_c.png",
+    "source_sha256": "3d046d899838a41e01fce7b6a3cb621efebccdab919b527eae31a7fdb0c328fb",
+    "destination_sha256": "3d046d899838a41e01fce7b6a3cb621efebccdab919b527eae31a7fdb0c328fb",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  },
+  {
+    "source": "thesis/images/table2 (1).png",
+    "destination": "figures/table2 (1).png",
+    "source_sha256": "8654dedb54b6f6f991a7b68dd24851346ce12c30afe18fb66b0ea125611851e6",
+    "destination_sha256": "8654dedb54b6f6f991a7b68dd24851346ce12c30afe18fb66b0ea125611851e6",
+    "change": "Unchanged; historical figure, not independently reproduced"
+  }
+]

@@ -77,4 +77,3 @@ Figures are retained as historical artifacts rather than advertised as validated
 ## References
 
 The full bibliography is in the thesis. Principal methods represented here include Christoffersen (1998), *Evaluating Interval Forecasts*; Pajhede (2017), *Backtesting Value-at-Risk: A Generalized Markov Test*; Candelon et al. (2011), *Backtesting Value-at-Risk: A GMM Duration-Based Test*; Pelletier and Wei (2016), *The Geometric-VaR Backtesting Method*; and Małecka (2024), *New Runs-Based Approach to Testing Value at Risk Forecasts*. The contribution of this thesis is the comparative simulation and empirical study, not invention of these existing tests.
-
